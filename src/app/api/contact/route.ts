@@ -73,6 +73,10 @@ export async function POST(req: Request) {
     return NextResponse.json({ success: true });
   }
 
+  if (process.env.CV_WEBSITE_PREVIEW === "1") {
+    return NextResponse.json({ preview: true }, { status: 202 });
+  }
+
   const client = (req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim();
   if (rateLimited(client)) {
     return NextResponse.json({ error: "Too many messages. Please try again later." }, { status: 429 });

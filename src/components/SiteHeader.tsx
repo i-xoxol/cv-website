@@ -19,6 +19,7 @@ export default function SiteHeader({ locale, page, altHref }: { locale: Locale; 
 
   useEffect(() => {
     if (!open) return;
+    navRef.current?.querySelector("a")?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close(true);
     };
@@ -26,11 +27,18 @@ export default function SiteHeader({ locale, page, altHref }: { locale: Locale; 
       const target = e.target as Node;
       if (!navRef.current?.contains(target) && !buttonRef.current?.contains(target)) close(false);
     };
+    // Close the panel if the viewport grows into the desktop layout.
+    const wide = window.matchMedia("(min-width: 1121px)");
+    const onWide = () => {
+      if (wide.matches) close(false);
+    };
     document.addEventListener("keydown", onKey);
     document.addEventListener("mousedown", onClick);
+    wide.addEventListener("change", onWide);
     return () => {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("mousedown", onClick);
+      wide.removeEventListener("change", onWide);
     };
   }, [open, close]);
 
@@ -54,13 +62,13 @@ export default function SiteHeader({ locale, page, altHref }: { locale: Locale; 
   ];
 
   return (
-    <header className="site-header">
+    <header className="site-header" data-open={open ? "true" : "false"}>
       <div className="wrap site-header__bar">
         <a className="wordmark" href={home} aria-current={onHome ? "page" : undefined}>
           <span className="wordmark__mark" aria-hidden="true">
             IK
           </span>
-          <span>{locale === "uk" ? "Ігор Хохлов" : "Igor Khokhlov"}</span>
+          <span className="wordmark__name">{locale === "uk" ? "Ігор Хохлов" : "Igor Khokhlov"}</span>
         </a>
         <nav id="site-nav" ref={navRef} className="site-nav" aria-label={t.mainNav} data-open={open ? "true" : "false"}>
           <ul className="nav-list">
@@ -74,7 +82,13 @@ export default function SiteHeader({ locale, page, altHref }: { locale: Locale; 
           </ul>
         </nav>
         <div className="header-tools">
-          <a className="lang-link" href={altHref} hrefLang={locale === "en" ? "uk" : "en"} lang={locale === "en" ? "uk" : "en"} aria-label={t.switchLanguageLabel}>
+          <a
+            className="lang-link"
+            href={altHref}
+            hrefLang={locale === "en" ? "uk" : "en"}
+            lang={locale === "en" ? "uk" : "en"}
+            aria-label={t.switchLanguageLabel}
+          >
             {locale === "en" ? "УК" : "EN"}
           </a>
           <button
@@ -89,10 +103,10 @@ export default function SiteHeader({ locale, page, altHref }: { locale: Locale; 
               {open ? (
                 <path d="M4 4l10 10M14 4L4 14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
               ) : (
-                <path d="M2.5 5h13M2.5 9h13M2.5 13h13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                <path d="M2.5 5.5h13M2.5 12.5h13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
               )}
             </svg>
-            {open ? t.closeMenu : t.menu}
+            <span className="menu-button__label">{open ? t.closeMenu : t.menu}</span>
           </button>
         </div>
       </div>

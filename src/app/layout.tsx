@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans, JetBrains_Mono, Unbounded } from "next/font/google";
+import { IBM_Plex_Sans, JetBrains_Mono, Playfair_Display } from "next/font/google";
 import { headers } from "next/headers";
 import "./globals.css";
 
@@ -11,8 +11,10 @@ const sans = IBM_Plex_Sans({
   display: "swap",
 });
 
-const display = Unbounded({
+/* Editorial display serif with full Cyrillic coverage for both locales. */
+const display = Playfair_Display({
   subsets: ["latin", "cyrillic"],
+  style: ["normal", "italic"],
   variable: "--font-display",
   display: "swap",
 });
@@ -31,8 +33,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05070d",
-  colorScheme: "dark",
+  themeColor: "#f4efe6",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

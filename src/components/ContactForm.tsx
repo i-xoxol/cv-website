@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import type { Locale } from "../data/types";
 import { ui } from "../data/ui";
 
-type State = "idle" | "sending" | "sent" | "failed" | "invalid";
+type State = "idle" | "sending" | "sent" | "preview" | "failed" | "invalid";
 
 export default function ContactForm({ locale }: { locale: Locale }) {
   const t = ui[locale].contact;
@@ -38,7 +38,10 @@ export default function ContactForm({ locale }: { locale: Locale }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      if (res.ok) {
+      if (res.status === 202) {
+        setState("preview");
+        form.reset();
+      } else if (res.ok) {
         setState("sent");
         form.reset();
       } else if (res.status === 400) {
@@ -51,8 +54,14 @@ export default function ContactForm({ locale }: { locale: Locale }) {
     }
   }
 
-  const message =
-    state === "sent" ? t.sent : state === "failed" ? t.failed : state === "invalid" ? t.invalid : state === "sending" ? t.sending : "";
+  const messages = {
+    idle: "",
+    sending: t.sending,
+    sent: t.sent,
+    preview: t.previewSent,
+    failed: t.failed,
+    invalid: t.invalid,
+  };
 
   return (
     <form className="form" onSubmit={onSubmit} noValidate>
@@ -84,7 +93,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
         {state === "sending" ? t.sending : t.send}
       </button>
       <p className="form__status" role="status" aria-live="polite" data-state={state === "failed" || state === "invalid" ? "error" : state}>
-        {message}
+        {messages[state]}
       </p>
     </form>
   );

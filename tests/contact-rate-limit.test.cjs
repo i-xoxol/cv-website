@@ -14,13 +14,13 @@ const WINDOW_MS = 10 * 60 * 1000;
 // Exercise the real route in isolation: fake time, credentials and Gmail, with
 // no network access or credential files. Inspect its private history in the VM
 // to catch memory regressions without adding test-only production exports.
-function loadRoute() {
+function loadRoute(env = {}) {
   let now = 1000000;
   const sent = [];
   const credentialReads = [];
   const context = vm.createContext({
     exports: {},
-    process: { env: {} },
+    process: { env },
     Buffer,
     Date: { now: () => now },
     console,
@@ -60,6 +60,15 @@ function loadRoute() {
     })),
   };
 }
+
+test('preview submissions succeed without reading credentials or sending email', async () => {
+  const route = loadRoute({ CV_WEBSITE_PREVIEW: '1' });
+  const response = await route.post('client');
+  assert.equal(response.status, 202);
+  assert.deepEqual(await response.json(), { preview: true });
+  assert.equal(route.credentialReads.length, 0);
+  assert.equal(route.sent.length, 0);
+});
 
 test('allows five legitimate submissions and rejects the sixth before accessing Gmail', async () => {
   const route = loadRoute();
