@@ -1,20 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans, JetBrains_Mono, Playfair_Display } from "next/font/google";
+import { Exo_2, IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 import { headers } from "next/headers";
 import "./globals.css";
+import "./neon.css";
 
 const sans = IBM_Plex_Sans({
   subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--font-sans",
   display: "swap",
 });
 
-/* Editorial display serif with full Cyrillic coverage for both locales. */
-const display = Playfair_Display({
+/* Bold geometric display face with native Latin and Cyrillic coverage. */
+const display = Exo_2({
   subsets: ["latin", "cyrillic"],
-  style: ["normal", "italic"],
   variable: "--font-display",
   display: "swap",
 });
@@ -33,8 +33,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4efe6",
-  colorScheme: "light",
+  themeColor: "#040711",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

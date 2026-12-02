@@ -3,6 +3,10 @@ import type { CSSProperties } from "react";
 import { Citation, ShortRef } from "../components/Citation";
 import ContactForm from "../components/ContactForm";
 import EntropyChart from "../components/EntropyChart";
+import DataRain from "../components/fx/DataRain";
+import HeroCanvas from "../components/fx/HeroCanvas";
+import HeroMotion from "../components/fx/HeroMotion";
+import Typewriter from "../components/fx/Typewriter";
 import { ArrowIcon, ThemeIcon } from "../components/Icons";
 import { PageShell, Section } from "../components/Layout";
 import RoutingTree from "../components/RoutingTree";
@@ -49,13 +53,32 @@ export default function HomeView({ locale }: { locale: Locale }) {
     <PageShell locale={locale} page="home" altHref={altHref}>
       {/* Introduction */}
       <section className="hero" aria-labelledby="hero-name">
+        <div className="hero__backdrop" aria-hidden="true">
+          <HeroMotion />
+          <HeroCanvas />
+        </div>
+
         <div className="wrap hero__grid">
           <div className="hero__head">
-            <p className="hero__kicker hero-in" style={delay(0)}>
+            <p className="hero-terminal hero-in" style={delay(0)}>
+              <span className="hero-terminal__prompt" aria-hidden="true">
+                &gt;_
+              </span>
+              <span className="hero-terminal__cmd" aria-hidden="true">
+                {fx.prompt}
+              </span>
+              <span className="hero-terminal__sep" aria-hidden="true">
+                {"//"}
+              </span>
+              <span className="hero-terminal__out">
+                <Typewriter words={fx.words} label={fx.researching} />
+              </span>
+            </p>
+            <p className="hero__kicker hero-in" style={delay(60)}>
               <span>{person.unit}</span>
               <span>{person.institution}</span>
             </p>
-            <h1 className="hero__name hero-in" id="hero-name" style={delay(90)}>
+            <h1 className="hero__name hero-in" id="hero-name" style={delay(120)}>
               <span className="hero__first">{first}</span> <span className="hero__last">{rest.join(" ")}</span>
             </h1>
             <p className="hero__role hero-in" style={delay(200)}>
@@ -63,10 +86,15 @@ export default function HomeView({ locale }: { locale: Locale }) {
             </p>
           </div>
 
-          <div className="hero__visual hero-in" style={delay(260)}>
-            <RoutingTree className="hero__tree" title={t.hero.figureTitle} description={t.hero.figureCaption} />
-            <p className="hero__legend" aria-hidden="true">{t.hero.figureTitle}</p>
-            <figure className="portrait">
+          <div className="hero__visual hero-in" style={delay(240)}>
+            <figure className="portrait credential">
+              <div className="credential__bar" aria-hidden="true">
+                <span className="credential__pulse">
+                  <span className="credential__dot" />
+                  <span>{fx.badgeRole}</span>
+                </span>
+                <span className="credential__inst">SHU</span>
+              </div>
               <div className="portrait__frame">
                 <img
                   className="portrait__photo"
@@ -79,16 +107,24 @@ export default function HomeView({ locale }: { locale: Locale }) {
               </div>
               <figcaption className="portrait__caption">
                 <span className="portrait__name">{person.honorific[locale]}</span>
-                <span>{person.location[locale]}</span>
+                <span className="credential__loc">{person.location[locale]}</span>
               </figcaption>
             </figure>
+
+            <div className="topology-card">
+              <RoutingTree className="hero__tree" title={t.hero.figureTitle} description={t.hero.figureCaption} />
+              <div className="topology-card__meta" aria-hidden="true">
+                <p className="topology-card__title">{t.hero.figureTitle}</p>
+                <p className="topology-card__sub">G.H.O.S.T. · 81 → 1</p>
+              </div>
+            </div>
           </div>
 
           <div className="hero__body">
-            <p className="hero__intro hero-in" style={delay(320)}>
+            <p className="hero__intro hero-in" style={delay(300)}>
               {person.intro[locale]}
             </p>
-            <div className="actions hero-in" style={delay(420)}>
+            <div className="actions hero-in" style={delay(380)}>
               <a className="button button--primary" href="#research">
                 {t.cta.research}
                 <ArrowIcon />
@@ -104,7 +140,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
                 {t.cta.cv}
               </a>
             </div>
-            <p className="hero__contact hero-in" style={delay(520)}>
+            <p className="hero__contact hero-in" style={delay(460)}>
               <span className="hero__contact-label">{t.emailLabel}</span>
               <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
               <span className="hero__contact-sep" aria-hidden="true" />
@@ -113,7 +149,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <nav className="wrap hero-index hero-in" style={delay(600)} aria-label={uk ? "Основні розділи" : "Main sections"}>
+        <nav className="wrap hero-index hero-in" style={delay(540)} aria-label={uk ? "Основні розділи" : "Main sections"}>
           <ol className="hero-index__list">
             {paths.map((p) => (
               <li key={p.href}>
@@ -128,7 +164,13 @@ export default function HomeView({ locale }: { locale: Locale }) {
       </section>
 
       {/* Featured publication */}
-      <Section id="featured" eyebrow={fx.eyebrows.featured} title={t.featured.heading} variant="dark" stacked>
+      <Section
+        id="featured"
+        title={t.featured.heading}
+        variant="dark"
+        stacked
+        backdrop={<DataRain density={0.55} />}
+      >
         <div className="feature">
           <div className="paper-stack" data-reveal="">
             <article className="paper-sheet" lang="en">
@@ -185,7 +227,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
       </Section>
 
       {/* Research themes */}
-      <Section id="research" eyebrow={fx.eyebrows.research} title={t.sections.research} intro={t.sections.researchIntro}>
+      <Section id="research" title={t.sections.research} intro={t.sections.researchIntro}>
         <ol className="themes" data-stagger="">
           {researchThemes.map((theme) => (
             <li key={theme.id} className="theme" id={`research-${theme.id}`}>
@@ -247,7 +289,6 @@ export default function HomeView({ locale }: { locale: Locale }) {
       {/* Selected publications */}
       <Section
         id="publications"
-        eyebrow={fx.eyebrows.publications}
         title={t.sections.publications}
         intro={t.sections.publicationsIntro}
         more={
@@ -270,7 +311,6 @@ export default function HomeView({ locale }: { locale: Locale }) {
       {/* Teaching */}
       <Section
         id="teaching"
-        eyebrow={fx.eyebrows.teaching}
         title={t.sections.teaching}
         intro={t.sections.teachingIntro}
         more={
@@ -297,7 +337,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
       </Section>
 
       {/* Projects */}
-      <Section id="projects" eyebrow={fx.eyebrows.projects} title={t.sections.projects} intro={t.sections.projectsIntro}>
+      <Section id="projects" title={t.sections.projects} intro={t.sections.projectsIntro}>
         <ul className="projects" data-stagger="">
           {projects.map((p) => {
             const repo = p.links.find((l) => l.href.includes("github.com"));
@@ -328,7 +368,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
       </Section>
 
       {/* Grants */}
-      <Section id="grants" eyebrow={fx.eyebrows.grants} title={t.sections.grants} variant="tint">
+      <Section id="grants" title={t.sections.grants} variant="tint">
         <ol className="timeline" data-stagger="">
           {grants.map((g) => (
             <li key={g.title} className="timeline__item">
@@ -349,7 +389,6 @@ export default function HomeView({ locale }: { locale: Locale }) {
       {/* Mentoring */}
       <Section
         id="mentoring"
-        eyebrow={fx.eyebrows.mentoring}
         title={t.sections.mentoring}
         more={
           <a className="more-link" href={`${localePath(locale, "/teaching")}#mentoring`}>
@@ -372,7 +411,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
       </Section>
 
       {/* Talks and service */}
-      <Section id="talks" eyebrow={fx.eyebrows.talks} title={t.sections.talks} variant="tint">
+      <Section id="talks" title={t.sections.talks} variant="tint">
         <ol className="timeline" data-stagger="">
           {talksAndService.map((s) => (
             <li key={s.title.en} className="timeline__item">
@@ -387,7 +426,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
       </Section>
 
       {/* About */}
-      <Section id="about" eyebrow={fx.eyebrows.about} title={t.nav.about}>
+      <Section id="about" title={t.nav.about}>
         <div className="prose prose--lead" data-reveal="">
           {person.bio.map((p) => (
             <p key={p.en}>{p[locale]}</p>
@@ -431,7 +470,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
       </Section>
 
       {/* Contact */}
-      <Section id="contact" eyebrow={fx.eyebrows.contact} title={t.sections.contact} variant="dark" stacked>
+      <Section id="contact" title={t.sections.contact} variant="dark" stacked>
         <div className="contact-grid">
           <div data-reveal="">
             <p className="contact-intro">{contactIntro}</p>

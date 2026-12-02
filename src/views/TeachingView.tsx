@@ -8,9 +8,9 @@ export default function TeachingView({ locale }: { locale: Locale }) {
   const t = ui[locale];
   return (
     <PageShell locale={locale} page="teaching" altHref={locale === "en" ? "/uk/teaching" : "/teaching"}>
-      <PageHead eyebrow={t.fx.eyebrows.teaching} title={t.teaching.pageTitle} intro={t.teaching.pageIntro} />
+      <PageHead title={t.teaching.pageTitle} intro={t.teaching.pageIntro} />
 
-      <Section id="current" eyebrow="fall-2026" title={t.teaching.current} intro={t.teaching.privateNote}>
+      <Section id="current" title={t.teaching.current} intro={t.teaching.privateNote}>
         <ul className="courses" data-stagger="">
           {currentCourses.map((c) => (
             <li key={c.code} className="course">
@@ -37,7 +37,7 @@ export default function TeachingView({ locale }: { locale: Locale }) {
         </ul>
       </Section>
 
-      <Section id="approach" eyebrow="method" title={t.teaching.approach} variant="tint">
+      <Section id="approach" title={t.teaching.approach} variant="tint">
         <p className="lead" data-reveal="">
           {teachingStatement[locale]}
         </p>
@@ -51,7 +51,7 @@ export default function TeachingView({ locale }: { locale: Locale }) {
         </ul>
       </Section>
 
-      <Section id="portfolio" eyebrow="portfolio" title={t.teaching.portfolio} intro={t.teaching.portfolioNote}>
+      <Section id="portfolio" title={t.teaching.portfolio} intro={t.teaching.portfolioNote}>
         {teachingPortfolio.map((g, i) => (
           <div key={g.id} className={i ? "block" : undefined}>
             <h3 className="subhead">{g.label[locale]}</h3>
@@ -67,7 +67,7 @@ export default function TeachingView({ locale }: { locale: Locale }) {
         ))}
       </Section>
 
-      <Section id="mentoring" eyebrow={t.fx.eyebrows.mentoring} title={t.sections.mentoring} variant="tint">
+      <Section id="mentoring" title={t.sections.mentoring} variant="tint">
         <div className="two-col" data-reveal="">
           <div>
             <h3 className="subhead">{t.teaching.mentoringKinds}</h3>

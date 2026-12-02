@@ -14,7 +14,7 @@ export default function PublicationsView({ locale }: { locale: Locale }) {
 
   return (
     <PageShell locale={locale} page="publications" altHref={locale === "en" ? "/uk/publications" : "/publications"}>
-      <PageHead eyebrow={t.fx.eyebrows.publications} title={t.pub.pageTitle} intro={t.pub.pageIntro}>
+      <PageHead title={t.pub.pageTitle} intro={t.pub.pageIntro}>
         <PubFilter
           label={t.pub.filterLabel}
           allLabel={t.pub.all}
