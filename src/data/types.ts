@@ -16,7 +16,7 @@ export interface Publication {
   /** Volume, issue, article number and pages, as printed by the publisher. */
   details?: string;
   type: PublicationType;
-  status: "published" | "preprint";
+  status: "published" | "accepted" | "preprint";
   doi?: string;
   url?: string;
   pdfUrl?: string;

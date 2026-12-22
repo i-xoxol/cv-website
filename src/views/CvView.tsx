@@ -7,6 +7,7 @@ import {
   education,
   experience,
   grants,
+  honors,
   person,
   profileLinks,
   talksAndService,
@@ -16,15 +17,17 @@ import { researchThemes } from "../data/research";
 import { currentCourses, teachingPortfolio } from "../data/teaching";
 import type { Locale, Publication } from "../data/types";
 import { ui } from "../data/ui";
-import { DownloadIcon } from "./HomeView";
+import { DownloadIcon } from "../components/Icons";
 
-function CvCitation({ p }: { p: Publication }) {
+function CvCitation({ p, locale }: { p: Publication; locale: Locale }) {
   return (
     <li lang="en">
       <Authors authors={p.authors} /> ({p.year}). {p.title}
       {/[.?!]$/.test(p.title) ? " " : ". "}
       <em>{p.venue}</em>
       {p.details ? `, ${p.details}` : ""}.
+      {p.status === "accepted" && <strong lang={locale}> {ui[locale].pub.accepted}.</strong>}
+      {p.award && <strong lang={locale}> {p.award[locale]}.</strong>}
       {p.doi ? (
         <>
           {" "}
@@ -55,9 +58,9 @@ export default function CvView({ locale, print = false }: { locale: Locale; prin
       )}
       <header className="cv__head">
         <div>
-          <h1 className="cv__name">{person.honorific.en}</h1>
+          <h1 className="cv__name">{person.honorific[locale]}</h1>
           <p className="cv__role">
-            {person.title.en}
+            {person.title[locale]}
             <br />
             {person.unit}, {person.institution}
           </p>
@@ -67,7 +70,7 @@ export default function CvView({ locale, print = false }: { locale: Locale; prin
           <br />
           <a href={SITE_URL}>{SITE_URL.replace("https://", "")}</a>
           <br />
-          {person.location.en}
+          {person.location[locale]}
           <br />
           {t.cv.updated}
         </p>
@@ -76,7 +79,7 @@ export default function CvView({ locale, print = false }: { locale: Locale; prin
       <section className="cv__section">
         <h2>{t.sections.experience}</h2>
         {experience.map((e) => (
-          <div className="cv-row" key={e.role.en}>
+          <div className="cv-row" key={e.dates.en}>
             <span className="cv-row__when">{e.dates[locale]}</span>
             <span>
               <strong>{e.role[locale]}</strong>, {e.place}
@@ -116,7 +119,7 @@ export default function CvView({ locale, print = false }: { locale: Locale; prin
           <div className="cv-row" key={g.title}>
             <span className="cv-row__when">{g.dates}</span>
             <span>
-              <strong lang="en">{g.title}</strong>. {g.sponsor}. {g.role[locale]}.
+              <strong lang="en">{g.title}</strong>. {g.href ? <a href={g.href}>{g.sponsor}</a> : g.sponsor}. {g.role[locale]}.
             </span>
           </div>
         ))}
@@ -151,7 +154,7 @@ export default function CvView({ locale, print = false }: { locale: Locale; prin
               <h3>{t.pub.types[type]}</h3>
               <ol className="cv-pubs">
                 {items.map((p) => (
-                  <CvCitation key={p.id} p={p} />
+                  <CvCitation key={p.id} p={p} locale={locale} />
                 ))}
               </ol>
             </div>
@@ -159,14 +162,24 @@ export default function CvView({ locale, print = false }: { locale: Locale; prin
         })}
       </section>
 
-      <section className="cv__section">
+      <section className="cv__section cv__service">
         <h2>{t.sections.talks}</h2>
         {talksAndService.map((s) => (
           <div className="cv-row" key={s.title.en}>
             <span className="cv-row__when">{s.date[locale]}</span>
             <span>
-              <strong>{s.title[locale]}</strong>. {s.context[locale]}.
+              <strong>{s.href ? <a href={s.href}>{s.title[locale]}</a> : s.title[locale]}</strong>. {s.context[locale]}.
             </span>
+          </div>
+        ))}
+      </section>
+
+      <section className="cv__section">
+        <h2>{t.sections.honors}</h2>
+        {honors.map((award) => (
+          <div className="cv-row" key={award.title.en}>
+            <span className="cv-row__when">{award.year}</span>
+            <span><strong>{award.title[locale]}</strong>, {award.sponsor}</span>
           </div>
         ))}
       </section>

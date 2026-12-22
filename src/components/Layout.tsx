@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import type { Locale } from "../data/types";
 import { CV_PDF, EMAIL, profileLinks } from "../data/profile";
 import { localePath, ui } from "../data/ui";
-import Effects from "./fx/Effects";
 import SiteHeader, { type PageKey } from "./SiteHeader";
 
 export function Section({
@@ -38,7 +37,7 @@ export function Section({
         </div>
       )}
       <div className={stacked ? "wrap section section--stacked" : "wrap section"}>
-        <div className="section__head" data-reveal="">
+        <div className="section__head">
           {eyebrow && (
             <p className="eyebrow" aria-hidden="true">
               {eyebrow}
@@ -75,16 +74,16 @@ export function PageHead({
       <div className="wrap page-head__grid">
         <div className="page-head__main">
           {eyebrow && (
-            <p className="eyebrow hero-in" aria-hidden="true">
+            <p className="eyebrow" aria-hidden="true">
               {eyebrow}
             </p>
           )}
-          <h1 className="page-head__title hero-in">{title}</h1>
-          {intro && <p className="page-head__intro hero-in">{intro}</p>}
+          <h1 className="page-head__title">{title}</h1>
+          {intro && <p className="page-head__intro">{intro}</p>}
         </div>
-        {aside && <div className="page-head__aside hero-in">{aside}</div>}
+        {aside && <div className="page-head__aside">{aside}</div>}
       </div>
-      {children && <div className="wrap page-head__extra hero-in">{children}</div>}
+      {children && <div className="wrap page-head__extra">{children}</div>}
     </header>
   );
 }
@@ -155,7 +154,6 @@ export function PageShell({
         {children}
       </main>
       <SiteFooter locale={locale} />
-      <Effects />
     </>
   );
 }

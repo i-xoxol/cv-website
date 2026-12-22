@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Icon } from "./Icons";
 import type { Locale } from "../data/types";
 import { localePath, ui } from "../data/ui";
 
@@ -46,36 +47,51 @@ export default function SiteHeader({ locale, page, altHref }: { locale: Locale; 
   const onHome = page === "home";
   const anchor = (id: string) => (onHome ? `#${id}` : `${home === "/" ? "" : home}/#${id}`);
 
+  const [section, setSection] = useState("overview");
+  useEffect(() => {
+    if (!onHome) return;
+    const sections = Array.from(document.querySelectorAll("main > section"));
+    const update = () => {
+      const visible = sections.filter((el) => el.getBoundingClientRect().top <= window.innerHeight * 0.32);
+      const id = visible[visible.length - 1]?.id ?? "overview";
+      setSection(id === "featured" ? "publications" : id);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, [onHome]);
+
   const links: { key: string; href: string; label: string; current?: boolean }[] = [
-    { key: "about", href: anchor("about"), label: t.nav.about },
+    { key: "overview", href: onHome ? "#overview" : home, label: locale === "uk" ? "Головна" : "Home" },
     { key: "research", href: anchor("research"), label: t.nav.research },
-    { key: "teaching", href: localePath(locale, "/teaching"), label: t.nav.teaching, current: page === "teaching" },
     {
       key: "publications",
       href: localePath(locale, "/publications"),
       label: t.nav.publications,
       current: page === "publications",
     },
+    { key: "teaching", href: localePath(locale, "/teaching"), label: t.nav.teaching, current: page === "teaching" },
     { key: "projects", href: anchor("projects"), label: t.nav.projects },
+    { key: "about", href: anchor("about"), label: t.nav.about },
     { key: "cv", href: localePath(locale, "/cv"), label: t.nav.cv, current: page === "cv" },
     { key: "contact", href: anchor("contact"), label: t.nav.contact },
   ];
 
   return (
     <header className="site-header" data-open={open ? "true" : "false"}>
-      <div className="wrap site-header__bar">
+      <div className="wrap site-header__bar" onBlur={(event) => {
+        if (open && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) close(false);
+      }}>
         <a className="wordmark" href={home} aria-current={onHome ? "page" : undefined}>
-          <span className="wordmark__mark" aria-hidden="true">
-            IK
-          </span>
+          <span className="wordmark__mark" aria-hidden="true" />
           <span className="wordmark__name">{locale === "uk" ? "Ігор Хохлов" : "Igor Khokhlov"}</span>
         </a>
         <nav id="site-nav" ref={navRef} className="site-nav" aria-label={t.mainNav} data-open={open ? "true" : "false"}>
           <ul className="nav-list">
             {links.map((l) => (
               <li key={l.key}>
-                <a href={l.href} aria-current={l.current ? "page" : undefined} onClick={() => setOpen(false)}>
-                  {l.label}
+                <a href={l.href} aria-current={l.current ? "page" : onHome && section === l.key ? "location" : undefined} onClick={() => setOpen(false)}>
+                  {l.key === "contact" && <Icon name="mail" />}{l.label}
                 </a>
               </li>
             ))}
@@ -89,12 +105,13 @@ export default function SiteHeader({ locale, page, altHref }: { locale: Locale; 
             lang={locale === "en" ? "uk" : "en"}
             aria-label={t.switchLanguageLabel}
           >
-            {locale === "en" ? "УК" : "EN"}
+            <Icon name="globe" />{locale === "en" ? "УКР" : "EN"}
           </a>
           <button
             ref={buttonRef}
             type="button"
             className="menu-button"
+            aria-label={open ? t.closeMenu : t.menu}
             aria-expanded={open}
             aria-controls="site-nav"
             onClick={() => setOpen((v) => !v)}

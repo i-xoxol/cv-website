@@ -9,23 +9,23 @@ export const person = {
   honorific: { en: "Dr. Igor Khokhlov", uk: "Д-р Ігор Хохлов" } as Localized,
   title: {
     en: "Assistant Professor of Cybersecurity",
-    uk: "Асистент-професор з кібербезпеки (Assistant Professor)",
+    uk: "Асистент-професор з кібербезпеки",
   } as Localized,
   unit: "School of Computing & Engineering",
   institution: "Sacred Heart University",
   location: { en: "Fairfield, Connecticut", uk: "Ферфілд, Коннектикут" } as Localized,
   intro: {
-    en: "I am an Assistant Professor of Cybersecurity at Sacred Heart University. My research connects artificial intelligence, data quality, mobile and IoT security, and privacy-preserving communication. I teach undergraduate and graduate computing and cybersecurity courses, with an emphasis on practical exercises, secure system design, and evidence-based security decisions.",
-    uk: "Я асистент-професор з кібербезпеки в Sacred Heart University. Мої дослідження поєднують штучний інтелект, якість даних, безпеку мобільних та IoT-систем і зв'язок зі збереженням приватності. Я викладаю бакалаврські та магістерські курси з комп'ютерних наук і кібербезпеки з акцентом на практичні вправи, безпечне проєктування систем і рішення з безпеки, що ґрунтуються на доказах.",
+    en: "I study how AI can help people spot threats, when to trust a sensor, and what encrypted messages still reveal. My students explore these questions by building and testing software in the lab.",
+    uk: "Я досліджую, як ШІ допомагає розпізнавати загрози, коли можна довіряти підключеним пристроям і що можна дізнатися навіть із зашифрованого повідомлення. Разом зі студентами ми перевіряємо ці ідеї в лабораторії.",
   } as Localized,
   bio: [
     {
-      en: "I joined the School of Computing & Engineering at Sacred Heart University in 2021. I received my Ph.D. in Computing and Information Sciences from Rochester Institute of Technology in 2020, where my dissertation developed an integrated framework for evaluating data quality and security on mobile devices.",
-      uk: "Я працюю в School of Computing & Engineering у Sacred Heart University з 2021 року. Ступінь Ph.D. з комп'ютерних та інформаційних наук (Computing and Information Sciences) я здобув у Rochester Institute of Technology у 2020 році; моя дисертація розробила інтегровану методику оцінювання якості та безпеки даних на мобільних пристроях.",
+      en: "I started out building software for Windows, Android and embedded devices. Working on phones led me to a question I pursued in my Ph.D. at Rochester Institute of Technology. When an app relies on a sensor, how do we know we can trust the reading and the device that produced it?",
+      uk: "Я починав з розробки програм для Windows, Android і вбудованих систем. Працюючи з телефонами, я зацікавився питанням, яке згодом досліджував у дисертації в Рочестерському технологічному інституті. Якщо застосунок покладається на сенсор, як перевірити і надійність показника, і безпеку самого пристрою?",
     },
     {
-      en: "As a postdoctoral research scientist at RIT, I worked on automated vulnerability intelligence: using machine learning and expert systems to curate and characterize vulnerability reports. Before my doctoral studies I built software for Android, Windows and embedded systems, including leading an embedded development team.",
-      uk: "Як постдокторський науковий співробітник RIT я працював над автоматизованою аналітикою вразливостей: застосуванням машинного навчання та експертних систем для курування й характеристики звітів про вразливості. До докторантури я розробляв програмне забезпечення для Android, Windows і вбудованих систем, зокрема керував командою розробки вбудованих систем.",
+      en: "After my doctorate, I worked with the software engineering team at RIT to extract useful details from vulnerability reports. In 2021 I joined Sacred Heart University, where I teach undergraduate and graduate students and advise the Cybersecurity Club.",
+      uk: "Після захисту дисертації я разом із командою програмної інженерії RIT працював над автоматичним виділенням важливої інформації зі звітів про вразливості. З 2021 року викладаю в бакалавраті та магістратурі Sacred Heart University і консультую студентський клуб кібербезпеки.",
     },
   ] as Localized[],
 };
@@ -50,6 +50,11 @@ export const experience: ExperienceItem[] = [
     note: { en: "Automated vulnerability intelligence", uk: "Автоматизована аналітика вразливостей" },
   },
   {
+    dates: { en: "2018", uk: "2018" },
+    role: { en: "Adjunct Lecturer", uk: "Викладач за сумісництвом" },
+    place: "Rochester Institute of Technology",
+  },
+  {
     dates: { en: "2016 – 2020", uk: "2016 – 2020" },
     role: { en: "Ph.D. student and research assistant", uk: "Аспірант і науковий асистент" },
     place: "Rochester Institute of Technology",
@@ -57,9 +62,19 @@ export const experience: ExperienceItem[] = [
   },
   {
     dates: { en: "2013 – 2015", uk: "2013 – 2015" },
-    role: { en: "Embedded team leader", uk: "Керівник команди вбудованих систем" },
+    role: { en: "Application developer and embedded team lead", uk: "Розробник і керівник команди вбудованих систем" },
     place: "Dynamo Development",
-    note: { en: "Android, Windows and embedded software", uk: "ПЗ для Android, Windows і вбудованих систем" },
+    note: { en: "Android development and Java native integration", uk: "Розробка для Android та інтеграція Java з нативним кодом" },
+  },
+  {
+    dates: { en: "2008 – 2013", uk: "2008 – 2013" },
+    role: { en: "Android and Windows application developer", uk: "Розробник застосунків для Android і Windows" },
+    place: "EDAPS, JSC “KP OTI”",
+  },
+  {
+    dates: { en: "2007 – 2008", uk: "2007 – 2008" },
+    role: { en: "CCTV server engineer", uk: "Інженер серверів відеоспостереження" },
+    place: "Incom Inc.",
   },
 ];
 
@@ -84,6 +99,7 @@ export const education: { degree: Localized; place: string; year: string }[] = [
 export interface Grant {
   title: string;
   sponsor: string;
+  href?: string;
   role: Localized;
   dates: string;
   kind: Localized;
@@ -94,7 +110,8 @@ const coPI: Localized = { en: "Co-Principal Investigator", uk: "Співкері
 export const grants: Grant[] = [
   {
     title: "Increasing Perseverance and Retention of Computing and Engineering Students Through Service",
-    sponsor: "National Science Foundation",
+    sponsor: "National Science Foundation · S-STEM #2221113",
+    href: "https://www.nsf.gov/awardsearch/showAward?AWD_ID=2221113",
     role: coPI,
     dates: "2022 – 2027",
     kind: { en: "Education and student retention", uk: "Освіта та утримання студентів" },
@@ -122,10 +139,50 @@ export interface ServiceItem {
   href?: string;
 }
 
+export const honors: { year: string; title: Localized; sponsor: string }[] = [
+  {
+    year: "2020",
+    title: { en: "Outstanding Student Paper Award", uk: "Відзнака за найкращу студентську статтю" },
+    sponsor: "IEEE World Forum on Internet of Things",
+  },
+  {
+    year: "2020",
+    title: { en: "Student Complimentary Registration Grant", uk: "Грант на покриття реєстраційного внеску для студентів" },
+    sponsor: "IEEE World Congress on Computational Intelligence",
+  },
+  {
+    year: "2016 – 2020",
+    title: { en: "Scholarship", uk: "Стипендія" },
+    sponsor: "National Science Foundation",
+  },
+];
+
 export const talksAndService: ServiceItem[] = [
   {
+    date: { en: "Ongoing", uk: "Дотепер" },
+    title: { en: "Faculty adviser, SHU Cybersecurity Club", uk: "Консультант студентського клубу кібербезпеки SHU" },
+    context: { en: "Student research, competitions and peer tutoring", uk: "Студентські дослідження, змагання та взаємонавчання" },
+    href: "https://www.sacredheart.edu/academics/colleges--schools/school-of-computing-and-engineering/cybersecurity--privacy-center/facilities--resources/",
+  },
+  {
+    date: { en: "2026", uk: "2026" },
+    title: { en: "Cybersecurity curriculum and program assessment", uk: "Навчальна програма та оцінювання якості освіти з кібербезпеки" },
+    context: {
+      en: "Prepared course descriptions and supporting evidence for ABET assessment. Piloted a comparison of coursework with CompTIA Security+ objectives",
+      uk: "Підготував описи курсів і матеріали для оцінювання ABET. Провів пробне зіставлення завдань із цілями CompTIA Security+",
+    },
+  },
+  {
+    date: { en: "2021 – 2026", uk: "2021 – 2026" },
+    title: { en: "Journal peer review", uk: "Рецензування наукових статей" },
+    context: {
+      en: "Information Processing & Management (2026), Internet of Things (2023) and ACM Journal of Data and Information Quality (2021–2022)",
+      uk: "Information Processing & Management (2026), Internet of Things (2023) та ACM Journal of Data and Information Quality (2021–2022)",
+    },
+  },
+  {
     date: { en: "March 2026", uk: "Березень 2026" },
-    title: { en: "Session chair, Security Testing", uk: "Голова секції Security Testing" },
+    title: { en: "G.H.O.S.T. presenter and Security Testing session chair", uk: "Доповідач G.H.O.S.T. та голова секції Security Testing" },
     context: { en: "ICISSP 2026", uk: "ICISSP 2026" },
   },
   {
@@ -149,9 +206,9 @@ export const talksAndService: ServiceItem[] = [
     },
   },
   {
-    date: { en: "Ongoing", uk: "Постійно" },
+    date: { en: "2021 – 2024", uk: "2021 – 2024" },
     title: { en: "Public talks on cybersecurity and privacy", uk: "Публічні лекції про кібербезпеку та приватність" },
-    context: { en: "Local libraries and media appearances", uk: "Місцеві бібліотеки та виступи в медіа" },
+    context: { en: "Public libraries in the Hamden area, Connecticut", uk: "Публічні бібліотеки міста Гамден та околиць, Коннектикут" },
   },
   {
     date: { en: "March 2018", uk: "Березень 2018" },

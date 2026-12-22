@@ -11,9 +11,9 @@ export default function TeachingView({ locale }: { locale: Locale }) {
       <PageHead title={t.teaching.pageTitle} intro={t.teaching.pageIntro} />
 
       <Section id="current" title={t.teaching.current} intro={t.teaching.privateNote}>
-        <ul className="courses" data-stagger="">
+        <ul className="courses">
           {currentCourses.map((c) => (
-            <li key={c.code} className="course">
+            <li key={c.code} className="course" id={c.code.split(" ")[0]}>
               <p className="course__code">{c.code}</p>
               <h3 className="course__title" lang="en">
                 {c.title}
@@ -38,10 +38,10 @@ export default function TeachingView({ locale }: { locale: Locale }) {
       </Section>
 
       <Section id="approach" title={t.teaching.approach} variant="tint">
-        <p className="lead" data-reveal="">
+        <p className="lead">
           {teachingStatement[locale]}
         </p>
-        <ul className="method-grid block" data-stagger="">
+        <ul className="method-grid block">
           {teachingMethods.map((m) => (
             <li key={m.title.en} className="card">
               <h3 className="card__title">{m.title[locale]}</h3>
@@ -55,7 +55,7 @@ export default function TeachingView({ locale }: { locale: Locale }) {
         {teachingPortfolio.map((g, i) => (
           <div key={g.id} className={i ? "block" : undefined}>
             <h3 className="subhead">{g.label[locale]}</h3>
-            <ul className="portfolio" lang="en" data-stagger="">
+            <ul className="portfolio" lang="en">
               {g.courses.map((c) => (
                 <li key={c.title} className={c.code ? undefined : "no-code"}>
                   {c.code && <span className="portfolio__code">{c.code}</span>}
@@ -68,7 +68,7 @@ export default function TeachingView({ locale }: { locale: Locale }) {
       </Section>
 
       <Section id="mentoring" title={t.sections.mentoring} variant="tint">
-        <div className="two-col" data-reveal="">
+        <div className="two-col">
           <div>
             <h3 className="subhead">{t.teaching.mentoringKinds}</h3>
             <ul className="checklist">

@@ -20,8 +20,8 @@ export const currentCourses: CurrentCourse[] = [
     level: undergraduate,
     term: fall2026,
     description: {
-      en: "Students build accessible, responsive web applications with HTML, CSS, JavaScript, server-side code, SQL, Git and UNIX workflows. Security is part of the build from the start: forms, authentication, sessions, database access and deployment are all done with secure practices.",
-      uk: "Студенти створюють доступні адаптивні вебзастосунки з HTML, CSS, JavaScript, серверним кодом, SQL, Git і робочими процесами UNIX. Безпека закладається від початку: форми, автентифікація, сесії, доступ до бази даних і розгортання виконуються з дотриманням безпечних практик.",
+      en: "Students build a responsive web application on UNIX, from accessible HTML and CSS through JavaScript, server-side code and SQL. They use Git, validate form input, manage sessions and deploy their work.",
+      uk: "Студенти створюють адаптивний вебзастосунок в UNIX, від доступного інтерфейсу на HTML і CSS до JavaScript, серверного коду та SQL. Вони працюють із Git, перевіряють дані форм, керують сесіями й розгортають застосунок.",
     },
   },
   {
@@ -30,8 +30,8 @@ export const currentCourses: CurrentCourse[] = [
     level: undergraduate,
     term: fall2026,
     description: {
-      en: "An introduction to security principles, assets, threats, risk, human factors, identity and incident response. Practical cases train students to explain security decisions to both technical and nontechnical audiences.",
-      uk: "Вступ до принципів безпеки, активів, загроз, ризиків, людського чинника, ідентичності та реагування на інциденти. На практичних кейсах студенти вчаться пояснювати рішення з безпеки як технічній, так і нетехнічній аудиторії.",
+      en: "Students work through security incidents, identify what is at risk and decide how to respond. They explain the same decision to technical colleagues and to people who use the system.",
+      uk: "Студенти розбирають інциденти, визначають, що під загрозою, і обирають спосіб реагування. Потім пояснюють своє рішення технічним фахівцям і користувачам системи.",
     },
   },
   {
@@ -40,8 +40,8 @@ export const currentCourses: CurrentCourse[] = [
     level: undergraduate,
     term: fall2026,
     description: {
-      en: "Brings together threat modeling, secure architecture, identity and access control, vulnerability management, cryptography, monitoring, incident response, and software and mobile security. Students apply them in hands-on labs and a final project.",
-      uk: "Поєднує моделювання загроз, безпечну архітектуру, керування ідентичністю та доступом, керування вразливостями, криптографію, моніторинг, реагування на інциденти, а також безпеку програмного забезпечення та мобільних систем. Студенти застосовують це в практичних лабораторних і фінальному проєкті.",
+      en: "In labs and a final project, students model threats, design access controls and evaluate software security. One lab follows a user from registration through login, session management and logout.",
+      uk: "У лабораторних роботах і підсумковому проєкті студенти моделюють загрози, проєктують контроль доступу та оцінюють безпеку ПЗ. Одна з робіт охоплює шлях користувача від реєстрації та входу до керування сесією й виходу.",
     },
     publicMaterials: [
       {
@@ -56,8 +56,8 @@ export const currentCourses: CurrentCourse[] = [
     level: undergraduate,
     term: fall2026,
     description: {
-      en: "Examines AI both as a defensive tool and as an attack surface. Topics include adversarial machine learning, security of LLM applications, risks of retrieval-augmented generation and agents, software supply chains, cloud identity, post-quantum migration and critical infrastructure.",
-      uk: "Розглядає ШІ і як інструмент захисту, і як поверхню атаки. Теми: змагальне машинне навчання, безпека застосунків на основі LLM, ризики RAG та агентів, ланцюги постачання ПЗ, хмарна ідентичність, перехід на постквантову криптографію та критична інфраструктура.",
+      en: "Students examine how AI can support defenders and where AI applications introduce risk. Cases cover language models, retrieval systems, AI agents, software supply chains, cloud identity and critical infrastructure.",
+      uk: "Студенти вивчають, як ШІ допомагає фахівцям із захисту й які ризики виникають у застосунках зі ШІ. Приклади охоплюють мовні моделі, пошукові системи, ШІ-агентів, ланцюги постачання ПЗ, хмарні облікові записи й критичну інфраструктуру.",
     },
   },
 ];
@@ -122,8 +122,8 @@ export const teachingMethods: { title: Localized; body: Localized }[] = [
   {
     title: { en: "Build and analyze", uk: "Створити та проаналізувати" },
     body: {
-      en: "Students write working software and then examine its design for weaknesses, as in the authentication lab, so secure design is something they practice rather than memorize.",
-      uk: "Студенти пишуть робоче програмне забезпечення, а потім шукають слабкі місця в його архітектурі, як у лабораторній з автентифікації, тож безпечне проєктування вони практикують, а не завчають.",
+      en: "In the authentication lab, students write working software and then examine the design choices that affect how it protects user accounts.",
+      uk: "У лабораторній з автентифікації студенти створюють програму й аналізують, як обрані рішення впливають на захист облікових записів.",
     },
   },
   {
@@ -145,7 +145,7 @@ export const teachingMethods: { title: Localized; body: Localized }[] = [
 export const mentoring = {
   kinds: [
     { en: "Undergraduate capstone projects", uk: "Бакалаврські капстоун-проєкти" },
-    { en: "Independent and directed research", uk: "Самостійні та кероване дослідження" },
+    { en: "Independent and directed research", uk: "Самостійні дослідження та дослідження під керівництвом викладача" },
     { en: "Graduate theses", uk: "Магістерські дипломні роботи" },
     { en: "Internships and cooperative studies", uk: "Стажування та кооперативне навчання" },
     { en: "Cybersecurity practicum", uk: "Практикум з кібербезпеки" },

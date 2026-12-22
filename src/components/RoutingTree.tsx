@@ -1,7 +1,7 @@
 /**
  * Radial drawing of a G.H.O.S.T. decoy routing tree: branching 3, depth 4,
  * so 81 deliveries leave the sender and exactly one of them is the real
- * recipient. The geometry is computed once at build time; no client code.
+ * recipient. The geometry is computed once at build time.
  */
 const BRANCHING = 3;
 const DEPTH = 4;
@@ -73,8 +73,8 @@ export default function RoutingTree({ title, description, className }: { title: 
           <circle key={i} cx={f(n.x)} cy={f(n.y)} r={n.level === DEPTH ? 2.2 : 2.8} />
         ))}
       </g>
-      {routeEdges.map((d, i) => (
-        <path key={d} className="tree__route" d={d} pathLength={1} style={{ animationDelay: `${600 + i * 380}ms` }} />
+      {routeEdges.map((d) => (
+        <path key={d} className="tree__route" d={d} pathLength={1} />
       ))}
       <circle className="tree__sender" r={6} />
       <circle className="tree__target-ring" cx={f(real.x)} cy={f(real.y)} r={11} />

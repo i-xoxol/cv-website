@@ -6,6 +6,20 @@ import type { Publication, PublicationType } from "./types";
  * Titles stay in their original language in every locale.
  */
 export const publications: Publication[] = [
+  {
+    id: "csci-education-2026",
+    title: "From Prompt to Exploit: Student-Reported Learning and Friction in AI-Assisted and Traditional Cybersecurity Laboratories",
+    authors: ["I. Khokhlov"],
+    year: 2026,
+    venue: "International Conference on Computational Science and Computational Intelligence (CSCI 2026), Research Track on Education",
+    type: "conference",
+    status: "accepted",
+    featured: true,
+    summary: {
+      en: "Students tried both a traditional lab and an AI-assisted lab. Of 41 reflections, 30 favored the traditional lab for learning. Because students completed both labs before the exam, the scores cannot isolate the effect of either approach.",
+      uk: "Студенти виконали традиційну лабораторну роботу й роботу за допомогою ШІ. У 30 із 41 відгуку студенти вважали, що більше навчилися під час традиційної роботи. До іспиту всі виконали обидві роботи, тому оцінки не дають змоги розділити вплив цих підходів.",
+    },
+  },
   // Conference proceedings and journal articles, newest first.
   {
     id: "ghost-icissp-2026",
@@ -22,8 +36,8 @@ export const publications: Publication[] = [
     codeUrl: "https://github.com/i-xoxol/GHOST-paper-data",
     featured: true,
     summary: {
-      en: "Routes each real message through a tree of decoy traffic so an observer cannot tell who the recipient is. The paper measures recipient privacy as entropy and models the communication overhead and token incentives of different routing choices.",
-      uk: "Кожне справжнє повідомлення проходить деревом маскувального трафіку, тож спостерігач не може визначити отримувача. У статті приватність отримувача вимірюється ентропією, а також моделюються комунікаційні витрати й токенні стимули для різних варіантів маршрутизації.",
+      en: "Encryption protects what a message says. Who receives it can still be visible. G.H.O.S.T. sends decoys alongside the message and measures how much extra traffic it takes to make the recipient harder to identify.",
+      uk: "Шифрування захищає зміст повідомлення, але отримувач може залишатися видимим. G.H.O.S.T. надсилає разом із повідомленням хибні копії. Ми вимірюємо, скільки додаткового трафіку потрібно, щоб ускладнити визначення адресата.",
     },
   },
   {
@@ -416,7 +430,7 @@ export const publications: Publication[] = [
 ];
 
 /** Order in which featured papers appear on the homepage. */
-const featuredOrder = ["ghost-icissp-2026", "jdiq-2024", "tse-2023", "sysj-2021", "ijcnn-2020", "wfiot-2020-kg"];
+const featuredOrder = ["csci-education-2026", "ghost-icissp-2026", "jdiq-2024", "tse-2023", "sysj-2021", "ijcnn-2020", "wfiot-2020-kg"];
 
 export const featuredPublications = featuredOrder
   .map((id) => publications.find((p) => p.id === id))

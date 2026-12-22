@@ -58,8 +58,9 @@ export function Citation({
             {pub.summary[locale]}
           </p>
         )}
-        {(pub.doi || extraLinks.length > 0 || pub.award || pub.status === "preprint") && (
+        {(pub.doi || extraLinks.length > 0 || pub.award || pub.status !== "published") && (
           <p className="pub__links" lang={locale}>
+            {pub.status === "accepted" && <span className="tag">{t.accepted}</span>}
             {pub.award && <span className="tag tag--award">{pub.award[locale]}</span>}
             {pub.status === "preprint" && <span className="tag">{t.preprint}</span>}
             {pub.doi && (
@@ -80,7 +81,7 @@ export function Citation({
 }
 
 /** Short reference used inside research themes: title, venue and year. */
-export function ShortRef({ pub }: { pub: Publication }) {
+export function ShortRef({ pub, locale }: { pub: Publication; locale: Locale }) {
   const href = primaryLink(pub);
   return (
     <span lang="en">

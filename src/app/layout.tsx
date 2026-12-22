@@ -1,21 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Exo_2, IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { headers } from "next/headers";
 import "./globals.css";
-import "./neon.css";
 
-const sans = IBM_Plex_Sans({
+
+const sans = Inter({
   subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
   variable: "--font-sans",
-  display: "swap",
-});
-
-/* Bold geometric display face with native Latin and Cyrillic coverage. */
-const display = Exo_2({
-  subsets: ["latin", "cyrillic"],
-  variable: "--font-display",
   display: "swap",
 });
 
@@ -33,14 +24,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#040711",
+  themeColor: "#070e19",
   colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const lang = headers().get("x-site-lang") === "uk" ? "uk" : "en";
   return (
-    <html lang={lang} className={`${sans.variable} ${display.variable} ${mono.variable}`}>
+    <html lang={lang} className={`${sans.variable} ${mono.variable}`}>
       <body className="site">{children}</body>
     </html>
   );

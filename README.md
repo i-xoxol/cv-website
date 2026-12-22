@@ -8,7 +8,7 @@ Source for [igor.khokhlov.org](https://igor.khokhlov.org): research, teaching, p
 | --- | --- |
 | [src/data/](src/data/) | All site content: `publications.ts`, `teaching.ts`, `research.ts`, `projects.ts`, `profile.ts`, and interface text in `ui.ts`. Edit these files to update the site. |
 | [src/views/](src/views/) | Page layouts shared by both languages (home, publications, teaching, CV). |
-| [src/components/](src/components/) | Header with mobile menu, theme toggle, citations, contact form, and the two research graphics. |
+| [src/components/](src/components/) | Mobile navigation, circuit portrait, research dialogs, bibliography search, citations and contact form. |
 | [src/app/](src/app/) | Next.js routes. English pages live at the root and Ukrainian pages under `/uk`. |
 | [src/middleware.ts](src/middleware.ts) | Sets the page language so `<html lang>` matches the content. |
 | [src/app/api/contact/route.ts](src/app/api/contact/route.ts) | Contact-form POST handler using the Gmail API, with input validation, a honeypot field and rate limiting. |
@@ -17,7 +17,7 @@ Source for [igor.khokhlov.org](https://igor.khokhlov.org): research, teaching, p
 
 ### Updating content
 
-Publications are kept in one structured list in `src/data/publications.ts` (id, title, authors, year, venue, type, status, DOI and optional links). Mark up to six entries `featured: true` and list them in `featuredOrder` to show them on the homepage. Titles are never translated.
+Publications are kept in one structured list in `src/data/publications.ts` (id, title, authors, year, venue, type, status, DOI and optional links). List the IDs in `featuredOrder` for the homepage. The G.H.O.S.T. paper has a separate feature with a routing tree and an entropy chart. Titles stay in their original language. Papers with an acceptance notice but no proceedings record use `status: "accepted"`.
 
 The downloadable `public/Igor_Khokhlov_CV.pdf` is a print of the `/cv` page. After changing content, regenerate it by opening `/cv` in Chrome and printing to PDF (Letter, default margins, headers and footers off), or with any headless browser.
 
@@ -25,8 +25,8 @@ The downloadable `public/Igor_Khokhlov_CV.pdf` is a print of the `/cv` page. Aft
 
 - Next.js 14 with the App Router and React 18.
 - TypeScript and Tailwind CSS.
-- Hand-written CSS with design tokens in `globals.css` (light and dark themes, reduced-motion support). Tailwind remains available and is used by the dashboard page.
-- IBM Plex Sans and Literata through `next/font`.
+- Hand-written CSS with design tokens in `globals.css` (dark screen theme, light print layout and reduced-motion support). Tailwind remains available and is used by the dashboard page.
+- Inter and JetBrains Mono through `next/font`.
 - `googleapis` for the server-side Gmail integration.
 
 ## Local development
@@ -40,7 +40,7 @@ npm ci
 npm run dev
 ```
 
-Open the local development URL printed by Next.js. This setup is derived from the repository's manifest and has not been run as part of the documentation review.
+Open the local development URL printed by Next.js. Set `CV_WEBSITE_PREVIEW=1` to exercise the contact form without delivering email.
 
 ## Contact-form configuration
 

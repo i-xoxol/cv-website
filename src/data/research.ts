@@ -1,6 +1,6 @@
 import type { Localized } from "./types";
 
-export type ResearchStatus = "published" | "ongoing" | "in-progress";
+export type ResearchStatus = "accepted" | "published" | "ongoing" | "in-progress";
 
 export interface ResearchTheme {
   id: string;
@@ -18,26 +18,49 @@ export interface ResearchTheme {
 
 export const researchThemes: ResearchTheme[] = [
   {
-    id: "metadata-privacy",
-    title: { en: "Privacy and metadata-resistant communication", uk: "Приватність і зв'язок, стійкий до аналізу метаданих" },
+    id: "ai-security",
+    title: { en: "AI for cybersecurity", uk: "ШІ для кібербезпеки" },
     summary: {
-      en: "G.H.O.S.T. studies how graph-based routing and decoy traffic can obscure message recipients. The research models privacy through entropy and examines the communication overhead and token incentives associated with different routing choices. The public repository contains simulation code and results accompanying the ICISSP 2026 paper.",
-      uk: "G.H.O.S.T. досліджує, як маршрутизація на основі графів і маскувальний трафік можуть приховати отримувачів повідомлень. Дослідження моделює приватність через ентропію та вивчає комунікаційні витрати й токенні стимули для різних варіантів маршрутизації. Публічний репозиторій містить код симуляцій і результати до статті на ICISSP 2026.",
+      en: "I use machine learning to extract details from vulnerability reports and study how reliable these models are.",
+      uk: "Я застосовую машинне навчання для аналізу звітів про вразливості й перевіряю надійність моделей.",
+    },
+    question: {
+      en: "How accurately can a model identify affected software in a vulnerability report, and what happens when the input data deteriorates?",
+      uk: "Наскільки точно модель може визначити уражене ПЗ зі звіту про вразливість і що відбувається, коли якість даних погіршується?",
+    },
+    method: {
+      en: "We combined neural networks with expert rules to identify software names, then compared the results with records prepared by human analysts.",
+      uk: "Ми поєднали нейронні мережі з експертними правилами для визначення назв програм, а потім порівняли результати із записами, які підготували аналітики.",
+    },
+    output: {
+      en: "We published the evaluation in IEEE Transactions on Software Engineering. My related work examines how poor data quality affects machine learning and how to protect AI systems.",
+      uk: "Результати оцінювання ми опублікували в IEEE Transactions on Software Engineering. У суміжних роботах я досліджую вплив низької якості даних на машинне навчання та способи захисту систем ШІ.",
+    },
+    status: "ongoing",
+    statusNote: { en: "Ongoing", uk: "Триває" },
+    publications: ["tse-2023", "stc-2022", "arxiv-2022", "ijcnn-2022"],
+  },
+  {
+    id: "metadata-privacy",
+    title: { en: "Messaging privacy", uk: "Приватність повідомлень" },
+    summary: {
+      en: "I model how decoy messages can make it harder to identify who received an encrypted message.",
+      uk: "Я моделюю, як хибні повідомлення допомагають приховати отримувача зашифрованого повідомлення.",
     },
     question: {
       en: "How well can decoy traffic keep an observer of the network from learning who a message was for, and what does that cost in bandwidth and incentives?",
       uk: "Наскільки добре маскувальний трафік заважає спостерігачеві мережі дізнатися, кому адресоване повідомлення, і скільки це коштує в пропускній здатності та стимулах?",
     },
     method: {
-      en: "Simulations of decoy routing trees with varying depth and branching; Shannon entropy of the apparent recipient set; an intersection-attack experiment; modeled latency, saturation and token balances.",
-      uk: "Симуляції дерев маскувальної маршрутизації з різною глибиною та розгалуженням; ентропія Шеннона для множини ймовірних отримувачів; експеримент з атакою перетину; змодельовані затримки, насичення та баланси токенів.",
+      en: "We varied the number of routes and hops in simulations and measured the uncertainty about the recipient, the extra traffic and the cost of relaying messages.",
+      uk: "У симуляціях ми змінювали розгалуження та кількість переходів, вимірювали невизначеність щодо адресата, обсяг зайвого трафіку та вартість пересилання.",
     },
     output: {
-      en: "Peer-reviewed conference paper (ICISSP 2026) and public simulation code with CSV results. Latency figures come from models, not from a deployed network.",
-      uk: "Рецензована конференційна стаття (ICISSP 2026) та публічний код симуляцій з результатами у CSV. Показники затримки отримано з моделей, а не з розгорнутої мережі.",
+      en: "The ICISSP 2026 paper reports the trade-off between privacy and network traffic. The public code includes simulation results and model estimates of latency.",
+      uk: "У статті ICISSP 2026 ми описали залежність між приватністю та обсягом трафіку. Відкритий репозиторій містить код, результати симуляцій та модельні оцінки затримки.",
     },
     status: "published",
-    statusNote: { en: "Published 2026, with simulation artifacts", uk: "Опубліковано 2026, з артефактами симуляцій" },
+    statusNote: { en: "Published 2026", uk: "Опубліковано 2026" },
     publications: ["ghost-icissp-2026"],
     links: [
       {
@@ -47,34 +70,11 @@ export const researchThemes: ResearchTheme[] = [
     ],
   },
   {
-    id: "ai-security",
-    title: { en: "AI and machine learning for cybersecurity", uk: "ШІ та машинне навчання для кібербезпеки" },
-    summary: {
-      en: "This work runs in two directions: using machine learning to detect and characterize threats, and studying the threats that AI-enabled systems themselves face.",
-      uk: "Ця робота має два напрями: використання машинного навчання для виявлення та характеристики загроз і дослідження загроз, яким піддаються самі системи зі штучним інтелектом.",
-    },
-    question: {
-      en: "How far can automated analysis take over vulnerability curation from human analysts, and how robust are ML systems when their data or models are attacked or degraded?",
-      uk: "Наскільки автоматизований аналіз може перебрати на себе курування вразливостей від аналітиків і наскільки стійкі ML-системи, коли їхні дані чи моделі атакують або вони деградують?",
-    },
-    method: {
-      en: "LSTM models combined with expert systems for extracting software names from vulnerability reports; empirical validation against curated data; anomaly detection; a framework cataloguing attacks, defenses and tools for AI/ML systems.",
-      uk: "Моделі LSTM у поєднанні з експертними системами для виділення назв ПЗ зі звітів про вразливості; емпірична перевірка на курованих даних; виявлення аномалій; фреймворк, що систематизує атаки, захист та інструменти для систем AI/ML.",
-    },
-    output: {
-      en: "Journal article in IEEE Transactions on Software Engineering (2023), conference papers, and an arXiv preprint (2022). LLM and agent security is currently part of the CY-424 curriculum rather than a separate research project.",
-      uk: "Стаття в IEEE Transactions on Software Engineering (2023), конференційні статті та препринт arXiv (2022). Безпека LLM та агентів наразі є частиною курсу CY-424, а не окремим дослідницьким проєктом.",
-    },
-    status: "ongoing",
-    statusNote: { en: "Published 2022–2023; ongoing", uk: "Опубліковано 2022–2023; триває" },
-    publications: ["tse-2023", "stc-2022", "arxiv-2022", "ijcnn-2022"],
-  },
-  {
     id: "data-quality",
-    title: { en: "Data quality and security in mobile and IoT systems", uk: "Якість і безпека даних у мобільних та IoT-системах" },
+    title: { en: "IoT and data quality", uk: "IoT та якість даних" },
     summary: {
-      en: "I investigate how data quality and security can be evaluated together in mobile and IoT systems. This work develops evaluation frameworks and sensor-selection methods that account for both the usefulness of data and the security of the systems that produce it.",
-      uk: "Я досліджую, як оцінювати якість і безпеку даних разом у мобільних та IoT-системах. Ця робота розвиває методики оцінювання та методи вибору сенсорів, що враховують і корисність даних, і безпеку систем, які їх створюють.",
+      en: "I study how to choose sensors by weighing the quality of their readings alongside the security of each device.",
+      uk: "Я досліджую, як обирати сенсори, враховуючи точність вимірювань і безпеку кожного пристрою.",
     },
     question: {
       en: "When a system selects or combines sensor data, how should accuracy, reliability and the security of each source be weighed against each other?",
@@ -94,10 +94,10 @@ export const researchThemes: ResearchTheme[] = [
   },
   {
     id: "android-security",
-    title: { en: "Mobile and Android security", uk: "Безпека мобільних пристроїв та Android" },
+    title: { en: "Mobile security", uk: "Мобільна безпека" },
     summary: {
-      en: "Collusion attacks happen when two or more apps coordinate, each staying within its own permissions, so that together they get around the boundaries that are supposed to keep them apart. This work detects that coordination and evaluates the security of Android devices.",
-      uk: "Атаки змови відбуваються, коли два чи більше застосунків координують дії, кожен у межах власних дозволів, і разом обходять межі, які мали б їх ізолювати. Ця робота виявляє таку координацію та оцінює безпеку Android-пристроїв.",
+      en: "I look for signs that Android apps are working together to bypass the limits of their individual permissions.",
+      uk: "Я шукаю ознаки того, що застосунки Android діють спільно, щоб обійти обмеження своїх дозволів.",
     },
     question: {
       en: "Can coordinated behavior between apps be recognized from what the operating system observes while they run?",
@@ -117,10 +117,10 @@ export const researchThemes: ResearchTheme[] = [
   },
   {
     id: "bec",
-    title: { en: "Business email compromise and explainable AI", uk: "Компрометація ділової пошти та пояснюваний ШІ" },
+    title: { en: "Email fraud detection", uk: "Шахрайство в пошті" },
     summary: {
-      en: "Ongoing work explores hybrid and explainable AI approaches to business email compromise detection, with attention to social engineering, message context, and explanations that help people evaluate alerts.",
-      uk: "Поточна робота досліджує гібридні та пояснювані підходи ШІ до виявлення компрометації ділової пошти (BEC) з увагою до соціальної інженерії, контексту повідомлень і пояснень, які допомагають людям оцінювати сповіщення.",
+      en: "Can an email warning explain what looks suspicious well enough for someone to decide how to respond?",
+      uk: "Чи допомагає пояснення підозрілих ознак листа вирішити, як на нього реагувати?",
     },
     question: {
       en: "Can a detector catch business email compromise and also explain its reasoning well enough for a person to decide what to do with the alert?",
@@ -131,11 +131,34 @@ export const researchThemes: ResearchTheme[] = [
       uk: "Поєднання обробки природної мови, машинного навчання та правил із методами пояснюваного ШІ.",
     },
     output: {
-      en: "Manuscript in preparation; no publication yet.",
-      uk: "Рукопис у підготовці; публікації поки немає.",
+      en: "Manuscript in preparation.",
+      uk: "Готую рукопис.",
     },
     status: "in-progress",
     statusNote: { en: "Work in progress", uk: "Робота триває" },
     publications: [],
+  },
+  {
+    id: "education",
+    title: { en: "Cybersecurity education", uk: "Освіта з кібербезпеки" },
+    summary: {
+      en: "I compare what students say they learn in cybersecurity labs with and without AI assistance.",
+      uk: "Я порівнюю, як студенти оцінюють власне навчання під час лабораторних робіт із ШІ та без нього.",
+    },
+    question: {
+      en: "When AI helps students complete a lab, which parts of the work do they feel they understand better?",
+      uk: "Коли ШІ допомагає виконати завдання, які етапи роботи, на думку студентів, стають їм зрозумілішими?",
+    },
+    method: {
+      en: "I compared reflections from students who completed both types of lab in different orders.",
+      uk: "Я порівняв відгуки студентів, які виконали обидва види лабораторних робіт у різній послідовності.",
+    },
+    output: {
+      en: "In 30 of 41 reflections, students said they learned more in the traditional lab. This measures students’ perceptions. The exam followed both labs, so it cannot isolate the impact of either one.",
+      uk: "У 30 із 41 відгуку студенти вважали, що більше навчилися під час традиційної роботи. Це їхня власна оцінка. Іспит відбувся після обох робіт, тому визначити окремий вплив кожної неможливо.",
+    },
+    status: "accepted",
+    statusNote: { en: "Accepted · CSCI 2026", uk: "Прийнято · CSCI 2026" },
+    publications: ["csci-education-2026"],
   },
 ];
